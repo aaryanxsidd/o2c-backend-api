@@ -6,12 +6,12 @@
 
 const express         = require("express");
 const { products }    = require("../db");
-const { verifyToken } = require("../middleware/auth");
+const { authenticateToken } = require("../middleware/auth");
 
 const router = express.Router();
 
 // Get ALL products (Protected - must be logged in)
-router.get("/", verifyToken, (req, res) => {
+router.get("/", authenticateToken, (req, res) => {
   res.json({
     message:  "Products fetched successfully",
     count:    products.length,
@@ -20,7 +20,7 @@ router.get("/", verifyToken, (req, res) => {
 });
 
 // Get ONE product by ID (Protected)
-router.get("/:id", verifyToken, (req, res) => {
+router.get("/", authenticateToken, (req, res) => {
   const id      = parseInt(req.params.id);
   const product = products.find(p => p.id === id);
 

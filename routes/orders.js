@@ -8,13 +8,13 @@
 const express         = require("express");
 const { v4: uuidv4 } = require("uuid");
 const { orders, products } = require("../db");
-const { verifyToken }      = require("../middleware/auth");
+const { authenticateToken } = require("../middleware/auth");
 
 const router = express.Router();
 
 // ---------- PLACE ORDER ----------
 // Body: { items: [{productId, qty}], address, payment }
-router.post("/", verifyToken, (req, res) => {
+router.post("/", authenticateToken, (req, res) => {
   const { items, address, payment } = req.body;
 
   // Validate input
@@ -77,7 +77,7 @@ router.post("/", verifyToken, (req, res) => {
 });
 
 // ---------- GET MY ORDERS ----------
-router.get("/", verifyToken, (req, res) => {
+router.get("/", authenticateToken, (req, res) => {
   // Only return orders belonging to logged-in user
   const myOrders = orders.filter(o => o.userId === req.user.id);
 
@@ -89,7 +89,7 @@ router.get("/", verifyToken, (req, res) => {
 });
 
 // ---------- GET SINGLE ORDER ----------
-router.get("/:orderId", verifyToken, (req, res) => {
+router.get("/:orderId", authenticateToken, (req, res) => {
   const order = orders.find(
     o => o.orderId === req.params.orderId && o.userId === req.user.id
   );
